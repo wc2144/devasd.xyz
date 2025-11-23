@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Namecard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0f0f0;
+            font-family: Arial, sans-serif;
+        }
+        .card {
+            width: 375px;
+            height: 667px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            text-align: center;
+        }
+        .avatar {
+            width: 120px;
+            height: 120px;
+            background: center/contain no-repeat;
+            margin-bottom: 30px;
+        }
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .title {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .info {
+            width: 100%;
+            text-align: left;
+        }
+        .info p {
+            margin: 15px 0;
+            color: #555;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        const today = new Date().toDateString();
+        const avatarUrl = `https://api.dicebear.com/7.x/bottts/svg?seed=${today}`;
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelector('.avatar').style.backgroundImage = `url('${avatarUrl}')`;
+        });
+    </script>
+    <div class="card">
+        <div class="avatar"></div>
+        <h1>huang zeng</h1>
+        <div class="title">hobbyist</div>
+        <div class="info">
+            <p>📧 hz@devasd.xyz</p>
+            <p>🌐 github.com/wc2144</p>
+        </div>
+    </div>
+</body>
+</html>
